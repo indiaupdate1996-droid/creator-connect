@@ -7,10 +7,11 @@
 <style>
 :root{--bg:#0b1020;--panel:#121a2e;--panel2:#192641;--text:#eef3ff;--muted:#a5b1ca;--line:#2b3956;--red:#ff5363;--cyan:#5de1e6;--green:#65d6a2}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0%,#1b2c49 0,transparent 35%),var(--bg);color:var(--text);font-family:Arial,system-ui,sans-serif}
-.wrap{max-width:1100px;margin:auto;padding:0 18px}header{border-bottom:1px solid var(--line);background:#0b1020ed;position:sticky;top:0;z-index:5}.nav{height:68px;display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:800}.logo{width:36px;height:36px;border-radius:12px;background:linear-gradient(135deg,var(--red),#ff945c);display:grid;place-items:center}.btn{border:0;border-radius:11px;padding:11px 15px;background:var(--red);color:white;font-weight:700;cursor:pointer}.btn:disabled{opacity:.55;cursor:not-allowed}.btn.alt{background:#263653;border:1px solid #3b4b6b}.hero{padding:44px 0 26px}.eyebrow{color:var(--cyan);font-size:12px;letter-spacing:1.5px;font-weight:800}.hero h1{font-size:clamp(32px,5vw,52px);line-height:1.08;margin:12px 0}.hero h1 span{color:var(--cyan)}.hero p{color:var(--muted);line-height:1.65;max-width:700px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;padding-bottom:28px}.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px}.card h2{margin:0 0 8px;font-size:22px}.muted{color:var(--muted);font-size:14px;line-height:1.5}.tabs{display:flex;gap:8px;margin:18px 0}.tabs button{flex:1}.field{margin:12px 0}.field label{display:block;font-size:13px;color:var(--muted);margin-bottom:6px}.field input,.field textarea,.field select{width:100%;border-radius:10px;border:1px solid #354563;background:#0d1628;color:var(--text);padding:12px;font:inherit}.field textarea{min-height:86px;resize:vertical}.full{width:100%}.status{padding:11px 13px;border-radius:10px;background:#172b36;border:1px solid #28535a;color:#a9f2d6;font-size:13px;margin:12px 0;display:none}.status.error{background:#351d27;border-color:#713644;color:#ffc0c7}.hidden{display:none!important}.dashboard{padding-bottom:40px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}.stat{background:#0d1729;border:1px solid var(--line);border-radius:13px;padding:14px}.stat b{font-size:21px;display:block}.stat small{color:var(--muted)}.row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.creator-list,.post-list{display:grid;gap:10px;margin-top:14px}.item{background:#0d1729;border:1px solid var(--line);border-radius:12px;padding:14px}.creator-video{width:100%;aspect-ratio:16/9;border:0;border-radius:10px;margin-top:10px;background:#000}.follow-btn{margin-top:10px}.coin-pill{display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border:1px solid #8b6b2d;background:#302719;color:#ffe3a0;border-radius:999px;font-weight:800;font-size:13px}.channel-heading{font-size:14px;font-weight:800;color:var(--cyan);margin:12px 0 2px}.subscribe-frame{display:block;width:100%;height:75px;border:0;margin-top:8px;background:#fff;border-radius:8px}.item h3{margin:0 0 5px;font-size:16px}.tag{display:inline-block;background:#193440;color:#a4f1e5;border-radius:99px;padding:4px 8px;font-size:11px;margin:5px 4px 0 0}.notice{border:1px solid #69502d;background:#2c2318;color:#f5d9a9;border-radius:12px;padding:13px;font-size:13px;line-height:1.5;margin:18px 0}footer{border-top:1px solid var(--line);padding:22px 0;color:var(--muted);font-size:12px}
+.wrap{max-width:1100px;margin:auto;padding:0 18px}header{border-bottom:1px solid var(--line);background:#0b1020ed;position:sticky;top:0;z-index:5}.nav{height:68px;display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:800}.logo{width:36px;height:36px;border-radius:12px;background:linear-gradient(135deg,var(--red),#ff945c);display:grid;place-items:center}.btn{border:0;border-radius:11px;padding:11px 15px;background:var(--red);color:white;font-weight:700;cursor:pointer}.btn:disabled{opacity:.55;cursor:not-allowed}.btn.alt{background:#263653;border:1px solid #3b4b6b}.hero{padding:44px 0 26px}.eyebrow{color:var(--cyan);font-size:12px;letter-spacing:1.5px;font-weight:800}.hero h1{font-size:clamp(32px,5vw,52px);line-height:1.08;margin:12px 0}.hero h1 span{color:var(--cyan)}.hero p{color:var(--muted);line-height:1.65;max-width:700px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;padding-bottom:28px}.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px}.card h2{margin:0 0 8px;font-size:22px}.muted{color:var(--muted);font-size:14px;line-height:1.5}.tabs{display:flex;gap:8px;margin:18px 0}.tabs button{flex:1}.field{margin:12px 0}.field label{display:block;font-size:13px;color:var(--muted);margin-bottom:6px}.field input,.field textarea,.field select{width:100%;border-radius:10px;border:1px solid #354563;background:#0d1628;color:var(--text);padding:12px;font:inherit}.field textarea{min-height:86px;resize:vertical}.full{width:100%}.status{padding:11px 13px;border-radius:10px;background:#172b36;border:1px solid #28535a;color:#a9f2d6;font-size:13px;margin:12px 0;display:none}.status.error{background:#351d27;border-color:#713644;color:#ffc0c7}.hidden{display:none!important}.dashboard{padding-bottom:40px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}.stat{background:#0d1729;border:1px solid var(--line);border-radius:13px;padding:14px}.stat b{font-size:21px;display:block}.stat small{color:var(--muted)}.row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.creator-list,.post-list{display:grid;gap:10px;margin-top:14px}.item{background:#0d1729;border:1px solid var(--line);border-radius:12px;padding:14px}.creator-video{width:100%;aspect-ratio:16/9;border:0;border-radius:10px;margin-top:10px;background:#000}.follow-btn{margin-top:10px}.coin-pill{display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border:1px solid #8b6b2d;background:#302719;color:#ffe3a0;border-radius:999px;font-weight:800;font-size:13px}.channel-heading{font-size:14px;font-weight:800;color:var(--cyan);margin:12px 0 2px}.subscribe-frame{display:block;width:100%;height:75px;border:0;margin-top:8px;background:#fff;border-radius:8px}.subscribe-area{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px}.subscribe-link{padding:9px 16px;background:#d92332!important}.item h3{margin:0 0 5px;font-size:16px}.tag{display:inline-block;background:#193440;color:#a4f1e5;border-radius:99px;padding:4px 8px;font-size:11px;margin:5px 4px 0 0}.notice{border:1px solid #69502d;background:#2c2318;color:#f5d9a9;border-radius:12px;padding:13px;font-size:13px;line-height:1.5;margin:18px 0}footer{border-top:1px solid var(--line);padding:22px 0;color:var(--muted);font-size:12px}
  .modal{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:18px}.modal-backdrop{position:absolute;inset:0;background:#020617d9}.modal-card{position:relative;z-index:1;width:min(620px,100%);max-height:90vh;overflow:auto;background:#121a2e;border:1px solid #3b4b6b;border-radius:18px;padding:22px;box-shadow:0 20px 70px #0009}.modal-card h2{margin:0;font-size:21px}.modal-card .field{margin:10px 0}.modal-card .row{margin-bottom:8px}.modal-card{overscroll-behavior:contain}.modal-card input,.modal-card textarea,.modal-card select{min-width:0}.modal[aria-hidden="true"]{display:none}
 @media(max-width:760px){.grid{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.nav{height:62px}.brand{font-size:17px}.hero{padding-top:32px}}
 </style>
+<script src="https://apis.google.com/js/platform.js" async defer></script>
 </head>
 <body>
 <header><div class="wrap nav"><div class="brand"><span class="logo">CC</span> Creator Connect</div><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end"><div id="navUser" class="muted">Welcome, Creator</div><div class="coin-pill" title="Credit Coins">🪙 Credit Coins: <span id="coinBalance">0</span></div><button id="myProfileBtn" class="btn alt hidden" type="button">My Profile</button><button id="logoutBtn" class="btn alt hidden" type="button">Logout</button></div></div></header>
@@ -52,7 +53,6 @@
     <form id="profileForm">
       <div class="field"><label>Display name</label><input id="profileName" required maxlength="60" placeholder="आपका creator नाम"></div>
       <div class="field"><label>YouTube Channel URL</label><input id="channelUrl" type="url" placeholder="https://www.youtube.com/@yourchannel"></div>
-      <div class="field"><label>YouTube Channel ID (Subscribe button के लिए)</label><input id="channelId" type="text" placeholder="UCxxxxxxxxxxxxxxxxxxxxxx"></div>
       <div class="field"><label>YouTube Video URL (जो यहाँ चलाना चाहते हैं)</label><input id="videoUrl" type="url" placeholder="https://www.youtube.com/watch?v=..."></div>
       <div class="field"><label>Category / Niche</label><select id="category"><option>Education</option><option>Technology</option><option>News</option><option>Gaming</option><option>Vlogging</option><option>Music</option><option>Entertainment</option><option>Other</option></select></div>
       <div class="field"><label>Language</label><input id="language" maxlength="40" placeholder="Hindi, English आदि"></div>
@@ -142,7 +142,6 @@ async function loadOwnProfile(user){
       const p=snap.data();
       $("profileName").value=p.displayName||user.displayName||"";
       $("channelUrl").value=p.channelUrl||"";
-      $("channelId").value=p.channelId||"";
       $("videoUrl").value=p.videoUrl||"";
       $("category").value=p.category||"Other";
       $("language").value=p.language||"";
@@ -197,8 +196,6 @@ $("profileForm").addEventListener("submit",async e=>{
   const btn=$("saveProfileBtn");
   const channelUrl=$("channelUrl").value.trim();
   const videoUrl=$("videoUrl").value.trim();
-  const channelId=$("channelId").value.trim();
-  if(channelId && !/^UC[A-Za-z0-9_-]{22}$/.test(channelId)){showStatus("profileModalStatus","Channel ID UC से शुरू होने वाला सही 24-character ID होना चाहिए।",true);return;}
   if(channelUrl&&!/^https:\/\/(www\.)?(youtube\.com|youtu\.be)\//i.test(channelUrl)){
     showStatus("profileModalStatus","कृपया सही YouTube URL डालें (https://youtube.com/...)।",true);
     return;
@@ -209,7 +206,6 @@ $("profileForm").addEventListener("submit",async e=>{
     const data={
       displayName:$("profileName").value.trim(),
       channelUrl,
-      channelId,
       videoUrl,
       category:$("category").value,
       language:$("language").value.trim(),
@@ -292,7 +288,8 @@ async function refreshCreators(){
       if(p.videoUrl){
         const channelHeading=document.createElement("div");
         channelHeading.className="channel-heading";
-        channelHeading.textContent=p.channelUrl ? (p.channelUrl.match(/@[^/?]+/)||["YouTube Channel"])[0] : "YouTube Channel";
+        const channelMatch=p.channelUrl.match(/@[^/?#]+/);
+        channelHeading.textContent=channelMatch ? channelMatch[0] : "YouTube Channel";
         item.append(channelHeading);
         const embed=youtubeEmbedUrl(p.videoUrl);
         if(embed){
@@ -306,17 +303,36 @@ async function refreshCreators(){
           item.append(frame);
         }
       }
-      if(p.channelId){
-        const subscribe=document.createElement("iframe");
-        subscribe.className="subscribe-frame";
-        subscribe.title="YouTube Subscribe button";
-        subscribe.src="https://www.youtube.com/subscribe_embed?channelid="+encodeURIComponent(p.channelId)+"&showcount=1";
-        subscribe.loading="lazy";
-        item.append(subscribe);
-      }else if(p.channelUrl){
-        const hint=document.createElement("p");hint.className="muted";
-        hint.textContent="Subscribe बटन दिखाने के लिए प्रोफाइल में YouTube Channel ID जोड़ें।";
-        item.append(hint);
+      if(p.channelUrl){
+        const subscribeWrap=document.createElement("div");
+        subscribeWrap.className="subscribe-area";
+        const handleMatch=p.channelUrl.match(/youtube\.com\/@([^/?#]+)/i);
+        const customMatch=p.channelUrl.match(/youtube\.com\/(?:user|c)\/([^/?#]+)/i);
+        const channelName=handleMatch?handleMatch[1]:(customMatch?customMatch[1]:"");
+        if(channelName){
+          const widget=document.createElement("div");
+          widget.className="g-ytsubscribe";
+          widget.setAttribute("data-channel",channelName);
+          widget.setAttribute("data-layout","default");
+          widget.setAttribute("data-theme","dark");
+          widget.setAttribute("data-count","hidden");
+          subscribeWrap.append(widget);
+          // Re-render dynamically because creator cards are added after page load.
+          if(window.gapi && window.gapi.ytsubscribe){
+            try{window.gapi.ytsubscribe.go(subscribeWrap);}catch(_){ }
+          }
+        }
+        const link=document.createElement("a");
+        link.className="btn subscribe-link";
+        link.textContent="▶ Subscribe";
+        link.href=p.channelUrl.replace(/\/$/,"")+"?sub_confirmation=1";
+        link.target="_blank";
+        link.rel="noopener noreferrer";
+        link.style.display="inline-block";
+        link.style.marginTop="8px";
+        link.style.textDecoration="none";
+        subscribeWrap.append(link);
+        item.append(subscribeWrap);
       }
       const follow=document.createElement("button");
       follow.type="button";follow.className="btn alt follow-btn";follow.textContent="Follow Creator";
