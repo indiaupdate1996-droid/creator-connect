@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Creator Connect</title>
+<style>
+:root{--bg:#0b1020;--panel:#121a2e;--panel2:#192641;--text:#eef3ff;--muted:#a5b1ca;--line:#2b3956;--red:#ff5363;--cyan:#5de1e6;--green:#65d6a2}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0%,#1b2c49 0,transparent 35%),var(--bg);color:var(--text);font-family:Arial,system-ui,sans-serif}
+.wrap{max-width:1100px;margin:auto;padding:0 18px}header{border-bottom:1px solid var(--line);background:#0b1020ed;position:sticky;top:0;z-index:5}.nav{height:68px;display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:800}.logo{width:36px;height:36px;border-radius:12px;background:linear-gradient(135deg,var(--red),#ff945c);display:grid;place-items:center}.btn{border:0;border-radius:11px;padding:11px 15px;background:var(--red);color:white;font-weight:700;cursor:pointer}.btn:disabled{opacity:.55;cursor:not-allowed}.btn.alt{background:#263653;border:1px solid #3b4b6b}.hero{padding:44px 0 26px}.eyebrow{color:var(--cyan);font-size:12px;letter-spacing:1.5px;font-weight:800}.hero h1{font-size:clamp(32px,5vw,52px);line-height:1.08;margin:12px 0}.hero h1 span{color:var(--cyan)}.hero p{color:var(--muted);line-height:1.65;max-width:700px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;padding-bottom:28px}.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px}.card h2{margin:0 0 8px;font-size:22px}.muted{color:var(--muted);font-size:14px;line-height:1.5}.tabs{display:flex;gap:8px;margin:18px 0}.tabs button{flex:1}.field{margin:12px 0}.field label{display:block;font-size:13px;color:var(--muted);margin-bottom:6px}.field input,.field textarea,.field select{width:100%;border-radius:10px;border:1px solid #354563;background:#0d1628;color:var(--text);padding:12px;font:inherit}.field textarea{min-height:86px;resize:vertical}.full{width:100%}.status{padding:11px 13px;border-radius:10px;background:#172b36;border:1px solid #28535a;color:#a9f2d6;font-size:13px;margin:12px 0;display:none}.status.error{background:#351d27;border-color:#713644;color:#ffc0c7}.hidden{display:none!important}.dashboard{padding-bottom:40px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}.stat{background:#0d1729;border:1px solid var(--line);border-radius:13px;padding:14px}.stat b{font-size:21px;display:block}.stat small{color:var(--muted)}.row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.creator-list,.post-list{display:grid;gap:10px;margin-top:14px}.item{background:#0d1729;border:1px solid var(--line);border-radius:12px;padding:14px}.item h3{margin:0 0 5px;font-size:16px}.tag{display:inline-block;background:#193440;color:#a4f1e5;border-radius:99px;padding:4px 8px;font-size:11px;margin:5px 4px 0 0}.notice{border:1px solid #69502d;background:#2c2318;color:#f5d9a9;border-radius:12px;padding:13px;font-size:13px;line-height:1.5;margin:18px 0}footer{border-top:1px solid var(--line);padding:22px 0;color:var(--muted);font-size:12px}
+ .modal{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:18px}.modal-backdrop{position:absolute;inset:0;background:#020617d9}.modal-card{position:relative;z-index:1;width:min(620px,100%);max-height:90vh;overflow:auto;background:#121a2e;border:1px solid #3b4b6b;border-radius:18px;padding:22px;box-shadow:0 20px 70px #0009}.modal-card h2{margin:0;font-size:21px}.modal-card .field{margin:10px 0}.modal-card .row{margin-bottom:8px}.modal-card{overscroll-behavior:contain}.modal-card input,.modal-card textarea,.modal-card select{min-width:0}.modal[aria-hidden="true"]{display:none}
+@media(max-width:760px){.grid{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.nav{height:62px}.brand{font-size:17px}.hero{padding-top:32px}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav"><div class="brand"><span class="logo">CC</span> Creator Connect</div><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end"><div id="navUser" class="muted">Welcome, Creator</div><button id="myProfileBtn" class="btn alt hidden" type="button">My Profile</button><button id="logoutBtn" class="btn alt hidden" type="button">Logout</button></div></div></header>
+<main class="wrap">
+<section class="hero"><div class="eyebrow">REAL CREATORS • REAL COMMUNITY</div><h1>Grow together.<br><span>Create better.</span></h1><p>YouTube creators के लिए एक community — अपना profile बनाइए, नए creators खोजिए और genuine collaboration कीजिए। यह प्लेटफॉर्म नकली views, bots या guaranteed watch time नहीं देता।</p></section>
+<section id="authSection" class="grid">
+<div class="card"><h2>Creator Connect में आपका स्वागत है</h2><p class="muted">अपने Email से नया अकाउंट बनाएँ या पहले से बने अकाउंट में Login करें।</p><div class="tabs"><button id="showLogin" class="btn alt">Login</button><button id="showSignup" class="btn">Sign up</button></div>
+<div id="authStatus" class="status"></div>
+<form id="authForm">
+<div id="nameField" class="field hidden"><label>आपका नाम</label><input id="displayName" autocomplete="name" placeholder="पूरा नाम"></div>
+<div class="field"><label>Email</label><input id="email" type="email" autocomplete="email" required placeholder="name@example.com"></div>
+<div class="field"><label>Password</label><input id="password" type="password" autocomplete="current-password" minlength="6" required placeholder="कम से कम 6 अक्षर"></div>
+<button id="authSubmit" class="btn full" type="submit">Login</button></form>
+<p class="muted" style="margin-top:14px">Password कम से कम 6 अक्षरों का रखें। अपना पासवर्ड किसी के साथ साझा न करें।</p></div>
+<div class="card"><h2>यहाँ क्या कर सकेंगे?</h2><div class="creator-list">
+<div class="item"><h3>👤 Creator Profile</h3><p class="muted">अपना नाम, चैनल लिंक, भाषा और category जोड़ें।</p></div>
+<div class="item"><h3>🔎 Discover Creators</h3><p class="muted">दूसरे creators के public profiles खोजें।</p></div>
+<div class="item"><h3>🤝 Community</h3><p class="muted">अपने ideas और collaboration posts साझा करें।</p></div>
+</div><div class="notice">नोट: Google Sign-in, Mobile OTP और Admin Panel अगले चरणों में जोड़े जाएँगे।</div></div>
+</section>
+<section id="dashboard" class="dashboard hidden">
+<div class="row"><div><div class="eyebrow">YOUR CREATOR SPACE</div><h2 id="helloName">Creator Dashboard</h2><p class="muted">अपनी जानकारी अपडेट करें और community से जुड़ें।</p></div></div>
+<div id="dashStatus" class="status"></div>
+<div class="stats"><div class="stat"><b id="profileState">—</b><small>Profile status</small></div><div class="stat"><b id="creatorCount">—</b><small>Public creators</small></div><div class="stat"><b id="postCount">—</b><small>Community posts</small></div></div>
+<div class="grid">
+<div class="card"><h2>आपकी प्रोफ़ाइल</h2><p class="muted">अपनी जानकारी देखने या बदलने के लिए ऊपर “My Profile” दबाएँ।</p><button id="editProfileBtn" class="btn alt" type="button">Edit Profile</button></div>
+<div class="card"><h2>Community Post</h2><form id="postForm"><div class="field"><label>आप क्या साझा करना चाहते हैं?</label><textarea id="postText" required maxlength="500" placeholder="Collaboration idea, creator tip या सवाल..."></textarea></div><button class="btn full" type="submit">Publish Post</button></form><div class="notice">सिर्फ genuine collaboration और उपयोगी चर्चा करें। Views या subscribers के बदले engagement exchange न करें।</div></div>
+</div>
+<div class="grid"><div class="card"><div class="row"><h2>Creators खोजें</h2><button id="refreshCreators" class="btn alt">Refresh</button></div><div id="creatorsList" class="creator-list"><p class="muted">Profiles लोड हो रहे हैं...</p></div></div>
+<div class="card"><div class="row"><h2>Community Feed</h2><button id="refreshPosts" class="btn alt">Refresh</button></div><div id="postsList" class="post-list"><p class="muted">Posts लोड हो रहे हैं...</p></div></div></div>
+</section>
+</main>
+<div id="profileModal" class="modal hidden" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="profileModalTitle">
+  <div class="modal-backdrop" id="profileModalBackdrop"></div>
+  <div class="modal-card">
+    <div class="row"><h2 id="profileModalTitle">आपका Creator Profile</h2><button id="closeProfileBtn" class="btn alt" type="button">बंद करें ✕</button></div>
+    <p class="muted">अपनी जानकारी सेव करें। अगली बार Login करने पर यह पॉपअप अपने-आप नहीं खुलेगा।</p>
+    <div id="profileModalStatus" class="status"></div>
+    <form id="profileForm">
+      <div class="field"><label>Display name</label><input id="profileName" required maxlength="60" placeholder="आपका creator नाम"></div>
+      <div class="field"><label>YouTube Channel URL</label><input id="channelUrl" type="url" placeholder="https://www.youtube.com/@yourchannel"></div>
+      <div class="field"><label>Category / Niche</label><select id="category"><option>Education</option><option>Technology</option><option>News</option><option>Gaming</option><option>Vlogging</option><option>Music</option><option>Entertainment</option><option>Other</option></select></div>
+      <div class="field"><label>Language</label><input id="language" maxlength="40" placeholder="Hindi, English आदि"></div>
+      <div class="field"><label>About</label><textarea id="about" maxlength="300" placeholder="अपने चैनल के बारे में लिखें"></textarea></div>
+      <button id="saveProfileBtn" class="btn full" type="submit">Save Profile</button>
+    </form>
+  </div>
+</div>
+<footer><div class="wrap">© 2026 Creator Connect · Built for genuine creators everywhere.</div></footer>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, onAuthStateChanged, signOut, updateProfile } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+import { getFirestore, doc, setDoc, getDoc, collection, addDoc, getDocs, query, orderBy, limit, serverTimestamp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyBOphFeHyG8AEU23joURriCh9fZgk-ZtXk",
+  authDomain: "creator-connect-6e1c1.firebaseapp.com",
+  projectId: "creator-connect-6e1c1",
+  storageBucket: "creator-connect-6e1c1.firebasestorage.app",
+  messagingSenderId: "672908742567",
+  appId: "1:672908742567:web:febb185d95b19de5807082",
+  measurementId: "G-FDT5TRXB71"
+};
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+let mode = "login";
+// Adsterra Popunder: loaded only for Free users; Pro entitlement suppresses it.
+let adsterraPopunderLoaded = false;
+async function applyAdsterraAds(user){
+  if(!user || adsterraPopunderLoaded) return;
+  try{
+    const entitlementSnap = await getDoc(doc(db,"entitlements",user.uid));
+    const plan = entitlementSnap.exists() ? String(entitlementSnap.data().plan||"free").toLowerCase() : "free";
+    if(plan === "pro") return;
+    const adsSnap = await getDoc(doc(db,"siteConfig","ads"));
+    if(!adsSnap.exists()) return;
+    const ads = adsSnap.data();
+    if(ads.enabled !== true || ads.provider !== "adsterra" || typeof ads.popunderCode !== "string" || !ads.popunderCode.trim()) return;
+    // Accept only the Adsterra script URL supplied in the configured snippet.
+    const match = ads.popunderCode.match(/<script\b[^>]*\bsrc=["'](https:\/\/abscloud\.org\/[^"']+)["'][^>]*><\/script>/i);
+    if(!match) return;
+    const script = document.createElement("script");
+    script.setAttribute("data-cfasync","false");
+    script.src = match[1];
+    document.body.appendChild(script);
+    adsterraPopunderLoaded = true;
+  }catch(err){ console.warn("Ad configuration unavailable",err); }
+}
+
+const $ = id => document.getElementById(id);
+function showStatus(id,msg,error=false){const el=$(id);el.textContent=msg;el.className="status"+(error?" error":"");el.style.display="block";}
+function hideStatus(id){$(id).style.display="none";}
+function setMode(next){mode=next;$("nameField").classList.toggle("hidden",mode!=="signup");$("authSubmit").textContent=mode==="signup"?"Create account":"Login";$("showLogin").className=mode==="login"?"btn":"btn alt";$("showSignup").className=mode==="signup"?"btn":"btn alt";$("password").autocomplete=mode==="signup"?"new-password":"current-password";hideStatus("authStatus");}
+$("showLogin").onclick=()=>setMode("login");$("showSignup").onclick=()=>setMode("signup");
+$("authForm").addEventListener("submit",async e=>{e.preventDefault();const email=$("email").value.trim(),password=$("password").value;const name=$("displayName").value.trim();$("authSubmit").disabled=true;try{if(mode==="signup"){if(!name)throw new Error("कृपया अपना नाम लिखें।");const cred=await createUserWithEmailAndPassword(auth,email,password);await updateProfile(cred.user,{displayName:name});await setDoc(doc(db,"users",cred.user.uid),{email,displayName:name,createdAt:serverTimestamp()});await setDoc(doc(db,"profiles",cred.user.uid),{displayName:name,category:"Other",language:"Hindi",about:"",channelUrl:"",profileCompleted:false,updatedAt:serverTimestamp()});}else{await signInWithEmailAndPassword(auth,email,password);}}catch(err){showStatus("authStatus",friendlyError(err),true);}finally{$("authSubmit").disabled=false;}});
+function friendlyError(e){const c=e.code||"";if(c.includes("email-already-in-use"))return "यह Email पहले से registered है। Login करें।";if(c.includes("invalid-credential")||c.includes("wrong-password")||c.includes("user-not-found"))return "Email या Password सही नहीं है।";if(c.includes("weak-password"))return "Password कम से कम 6 अक्षरों का होना चाहिए।";if(c.includes("network-request-failed"))return "Internet connection जाँचें।";if(c.includes("permission-denied"))return "Firestore Rules या access permission जाँचनी होगी।";return e.message||"कुछ समस्या आई। दोबारा कोशिश करें।";}
+$("logoutBtn").onclick=()=>signOut(auth);
+onAuthStateChanged(auth,async user=>{
+  if(user){
+    $("authSection").classList.add("hidden");
+    $("dashboard").classList.remove("hidden");
+    $("logoutBtn").classList.remove("hidden");
+    $("myProfileBtn").classList.remove("hidden");
+    $("navUser").textContent=user.email||"Creator";
+    $("helloName").textContent="नमस्ते, "+(user.displayName||"Creator");
+    await applyAdsterraAds(user);
+    const profileComplete=await loadOwnProfile(user);
+    await refreshAll();
+    // Saved profiles stay closed on every later login. Only a genuinely new/
+    // incomplete profile gets the first-time setup popup.
+    if(profileComplete===false) openProfileModal();
+    else closeProfileModal();
+  }else{
+    $("authSection").classList.remove("hidden");
+    $("dashboard").classList.add("hidden");
+    $("logoutBtn").classList.add("hidden");
+    $("myProfileBtn").classList.add("hidden");
+    $("navUser").textContent="Welcome, Creator";
+    closeProfileModal();
+  }
+});
+async function loadOwnProfile(user){
+  try{
+    const snap=await getDoc(doc(db,"profiles",user.uid));
+    if(snap.exists()){
+      const p=snap.data();
+      $("profileName").value=p.displayName||user.displayName||"";
+      $("channelUrl").value=p.channelUrl||"";
+      $("category").value=p.category||"Other";
+      $("language").value=p.language||"";
+      $("about").value=p.about||"";
+      // Older versions did not save profileCompleted. Recognize their saved
+      // profile fields and migrate the completion flag without showing popup.
+      const legacyComplete=Boolean(
+        p.channelUrl ||
+        p.about ||
+        (p.category && p.category!=="Other") ||
+        (p.language && String(p.language).toLowerCase()!=="hindi")
+      );
+      const complete=p.profileCompleted===true || legacyComplete;
+      if(complete && p.profileCompleted!==true){
+        await setDoc(doc(db,"profiles",user.uid),{profileCompleted:true},{merge:true});
+      }
+      $("profileState").textContent=complete?"Saved":"Incomplete";
+      $("saveProfileBtn").textContent=complete?"Update Profile":"Save Profile";
+      return complete;
+    }
+    $("profileName").value=user.displayName||"";
+    $("profileState").textContent="New";
+    $("saveProfileBtn").textContent="Save Profile";
+    return false;
+  }catch(e){
+    showStatus("dashStatus",friendlyError(e),true);
+    return null; // Do not mistake a network/rules error for a new profile.
+  }
+}
+function openProfileModal(){
+  if(!auth.currentUser)return;
+  $("profileModal").classList.remove("hidden");
+  $("profileModal").setAttribute("aria-hidden","false");
+  hideStatus("profileModalStatus");
+}
+function closeProfileModal(){
+  $("profileModal").classList.add("hidden");
+  $("profileModal").setAttribute("aria-hidden","true");
+}
+$("myProfileBtn").onclick=openProfileModal;
+$("editProfileBtn").onclick=openProfileModal;
+$("closeProfileBtn").onclick=closeProfileModal;
+$("profileModalBackdrop").onclick=closeProfileModal;
+document.addEventListener("keydown",e=>{
+  if(e.key==="Escape" && !$("profileModal").classList.contains("hidden")) closeProfileModal();
+});
+$("profileForm").addEventListener("submit",async e=>{
+  e.preventDefault();
+  const user=auth.currentUser;
+  if(!user){showStatus("profileModalStatus","कृपया पहले Login करें।",true);return;}
+  const btn=$("saveProfileBtn");
+  const channelUrl=$("channelUrl").value.trim();
+  if(channelUrl&&!/^https:\/\/(www\.)?(youtube\.com|youtu\.be)\//i.test(channelUrl)){
+    showStatus("profileModalStatus","कृपया सही YouTube URL डालें (https://youtube.com/...)।",true);
+    return;
+  }
+  btn.disabled=true;
+  btn.textContent="Saving...";
+  try{
+    const data={
+      displayName:$("profileName").value.trim(),
+      channelUrl,
+      category:$("category").value,
+      language:$("language").value.trim(),
+      about:$("about").value.trim(),
+      profileCompleted:true,
+      updatedAt:serverTimestamp()
+    };
+    await setDoc(doc(db,"profiles",user.uid),data,{merge:true});
+    await updateProfile(user,{displayName:data.displayName});
+    $("helloName").textContent="नमस्ते, "+data.displayName;
+    $("profileState").textContent="Saved";
+    btn.textContent="Update Profile";
+    showStatus("dashStatus","✓ आपका Creator Profile सफलतापूर्वक सेव हो गया।");
+    await refreshCreators();
+    closeProfileModal();
+  }catch(e){
+    btn.textContent="Save Profile";
+    showStatus("profileModalStatus",friendlyError(e),true);
+  }finally{
+    btn.disabled=false;
+  }
+});
+$("postForm").addEventListener("submit",async e=>{e.preventDefault();const user=auth.currentUser;if(!user)return;const text=$("postText").value.trim();if(!text)return;try{await addDoc(collection(db,"posts"),{authorId:user.uid,authorName:user.displayName||"Creator",text,createdAt:serverTimestamp()});$("postText").value="";showStatus("dashStatus","आपकी पोस्ट प्रकाशित हो गई।");await refreshPosts();}catch(e){showStatus("dashStatus",friendlyError(e),true);}});
+async function refreshCreators(){
+  try{
+    const snap=await getDocs(query(collection(db,"profiles"),limit(60)));
+    const box=$("creatorsList");
+    box.innerHTML="";
+    let n=0;
+    snap.forEach(d=>{
+      const p=d.data();
+      const complete=p.profileCompleted===true || Boolean(
+        p.channelUrl || p.about ||
+        (p.category && p.category!=="Other") ||
+        (p.language && String(p.language).toLowerCase()!=="hindi")
+      );
+      if(!complete)return;
+      n++;
+      const item=document.createElement("div");
+      item.className="item";
+      const h=document.createElement("h3");
+      h.textContent=p.displayName||"Creator";
+      const desc=document.createElement("p");
+      desc.className="muted";
+      desc.textContent=(p.category||"Other")+" · "+(p.language||"");
+      const about=document.createElement("p");
+      about.className="muted";
+      about.textContent=p.about||"";
+      item.append(h,desc,about);
+      if(p.channelUrl){
+        const a=document.createElement("a");
+        a.href=p.channelUrl;
+        a.target="_blank";
+        a.rel="noopener noreferrer";
+        a.textContent="YouTube Channel";
+        a.className="tag";
+        item.append(a);
+      }
+      box.append(item);
+    });
+    if(!n)box.textContent="अभी कोई पूरा public profile नहीं है। अपना profile सेव करके शुरुआत करें।";
+    $("creatorCount").textContent=n;
+  }catch(e){
+    $("creatorsList").textContent=friendlyError(e);
+  }
+}
+async function refreshPosts(){try{const snap=await getDocs(query(collection(db,"posts"),limit(30)));const box=$("postsList");box.innerHTML="";let n=0;const arr=[];snap.forEach(d=>arr.push(d.data()));arr.sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));arr.forEach(p=>{n++;const item=document.createElement("div");item.className="item";const h=document.createElement("h3");h.textContent=p.authorName||"Creator";const t=document.createElement("p");t.className="muted";t.textContent=p.text||"";item.append(h,t);box.append(item);});if(!n)box.textContent="अभी कोई community post नहीं है। पहली पोस्ट आप करें।";$("postCount").textContent=n;}catch(e){$("postsList").textContent=friendlyError(e);}}
+async function refreshAll(){await Promise.all([refreshCreators(),refreshPosts()]);}
+$("refreshCreators").onclick=refreshCreators;$("refreshPosts").onclick=refreshPosts;
+</script>
+</body></html>
